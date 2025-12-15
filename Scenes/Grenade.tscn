@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://i40jb72gqqiw"]
+
+[ext_resource type="Script" uid="uid://c8gklkasgmtwn" path="res://Grenade.gd" id="1_xmro0"]
+
+[node name="RigidBody2D" type="RigidBody2D"]
+script = ExtResource("1_xmro0")

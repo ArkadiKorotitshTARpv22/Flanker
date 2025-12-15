@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://cttg8mm3k1rm5"]
+
+[ext_resource type="Texture2D" uid="uid://ciewqq4wldwey" path="res://LevelSelection.png" id="1_0bmyu"]
+[ext_resource type="Script" uid="uid://b7835ll8hx6ku" path="res://LevelSelect.gd" id="1_nb57j"]
+[ext_resource type="Texture2D" uid="uid://bxd4ogi0smfab" path="res://UIColorBGNotChosen.png" id="2_nb57j"]
+[ext_resource type="Texture2D" uid="uid://cnoj7ascdf7i8" path="res://LeavePress.png" id="3_gyrbw"]
+[ext_resource type="Texture2D" uid="uid://frn4kg23gc3n" path="res://PlayPress.png" id="4_tvwvf"]
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nb57j")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_0bmyu")
+
+[node name="Level1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 97.99999
+offset_right = 3741.2378
+offset_bottom = 805.8128
+scale = Vector2(0.042004067, 0.20626922)
+texture_normal = ExtResource("2_nb57j")
+stretch_mode = 0
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 55.000004
+offset_top = 517.0
+offset_right = 945.0
+offset_bottom = 753.0
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("3_gyrbw")
+
+[node name="TextureButton2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 773.0
+offset_top = 517.0
+offset_right = 1663.0
+offset_bottom = 753.0
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("4_tvwvf")

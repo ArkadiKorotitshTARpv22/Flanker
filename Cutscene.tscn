@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://chbgn53ku2ys2"]
+
+[ext_resource type="Script" uid="uid://cxif2rkv3xu67" path="res://Cutscene.gd" id="1_dl562"]
+[ext_resource type="Texture2D" uid="uid://bb60h5cqye28f" path="res://cBG.png" id="2_af1qv"]
+[ext_resource type="AudioStream" uid="uid://beihdgkttyk8u" path="res://FunkyMusic1765746027783.mp3" id="2_pxf6e"]
+[ext_resource type="AudioStream" uid="uid://dn6oc3x4k6ypa" path="res://AudioAlert- Made with Clipchamp (1).mp3" id="3_6d88a"]
+[ext_resource type="Texture2D" uid="uid://doioriq36x0ld" path="res://ExampleDialogue.png" id="3_pxf6e"]
+
+[node name="Cutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dl562")
+cutscene_music = ExtResource("2_pxf6e")
+text_sound = ExtResource("3_6d88a")
+
+[node name="BG1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_af1qv")
+
+[node name="BG2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_pxf6e")
+
+[node name="TextLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 507.0
+offset_right = 1133.0
+offset_bottom = 631.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+text = "PLACEHOLDER"

@@ -1,0 +1,88 @@
+[gd_scene load_steps=8 format=3 uid="uid://ccx5j5bn7r2op"]
+
+[ext_resource type="Script" uid="uid://cy68ojiv7bv16" path="res://MainMenu.gd" id="1_7r1g0"]
+[ext_resource type="Texture2D" uid="uid://bslv5fdwacqp3" path="res://MainMenu.png" id="1_iwfq2"]
+[ext_resource type="Texture2D" uid="uid://frn4kg23gc3n" path="res://PlayPress.png" id="2_7r1g0"]
+[ext_resource type="Texture2D" uid="uid://ck1yylyt3f3uc" path="res://OptionsyPress.png" id="3_cqjrg"]
+[ext_resource type="Texture2D" uid="uid://cnoj7ascdf7i8" path="res://LeavePress.png" id="4_e2xy7"]
+[ext_resource type="Texture2D" uid="uid://c2g0y7t1vew5i" path="res://Options.png" id="5_fimr5"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_8um5k"]
+color = Color(0, 1, 0, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7r1g0")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_iwfq2")
+
+[node name="PlayButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_top = 359.0
+offset_right = 890.0
+offset_bottom = 595.0
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("2_7r1g0")
+
+[node name="OptionsButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_top = 430.0
+offset_right = 890.0
+offset_bottom = 666.0
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("3_cqjrg")
+
+[node name="QuitButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_top = 501.00003
+offset_right = 890.0
+offset_bottom = 737.0
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("4_e2xy7")
+
+[node name="PauseMenu" type="Control" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="TextureRect" parent="PauseMenu"]
+layout_mode = 0
+offset_left = 267.00003
+offset_top = 104.000015
+offset_right = 2187.0
+offset_bottom = 1184.0
+scale = Vector2(0.32000124, 0.32000124)
+texture = ExtResource("5_fimr5")
+
+[node name="BackButton" type="TextureButton" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_left = 1453.1193
+offset_top = 971.8712
+offset_right = 2343.1191
+offset_bottom = 1207.8712
+scale = Vector2(0.62500143, 0.62500143)
+texture_normal = ExtResource("4_e2xy7")
+
+[node name="VolumeSlider" type="HSlider" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_left = 171.87427
+offset_top = 234.37411
+offset_right = 462.5954
+offset_bottom = 252.09492
+scale = Vector2(4.4859486, 4.354327)
+theme_override_styles/slider = SubResource("StyleBoxLine_8um5k")

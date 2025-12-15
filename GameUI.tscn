@@ -1,0 +1,227 @@
+[gd_scene load_steps=20 format=3 uid="uid://t1ce1qfrucq1"]
+
+[ext_resource type="Texture2D" uid="uid://v5ra66vaas0l" path="res://UIempty.png" id="1_6yl0q"]
+[ext_resource type="Script" uid="uid://cg1ra6tu5au7l" path="res://GameUI.gd" id="1_npiwo"]
+[ext_resource type="Texture2D" uid="uid://bxd4ogi0smfab" path="res://UIColorBGNotChosen.png" id="2_cgebm"]
+[ext_resource type="Texture2D" uid="uid://dbfa4xs7d05jg" path="res://UIColorBGChosen.png" id="3_86p85"]
+[ext_resource type="Texture2D" uid="uid://dpx2g2jdl7wlb" path="res://ItemExamplGrenadeColorless.png" id="3_c3e3j"]
+[ext_resource type="Texture2D" uid="uid://u2rm7j21ryvh" path="res://UVisibilityVisible.png" id="4_bjybf"]
+[ext_resource type="Texture2D" uid="uid://cm5m3tfmvcrlh" path="res://UITVHeart.png" id="5_bdsv5"]
+[ext_resource type="Texture2D" uid="uid://dlkvknhn5yh6" path="res://UVisibilityNovision.png" id="5_yl7i4"]
+[ext_resource type="Texture2D" uid="uid://c2g0y7t1vew5i" path="res://Options.png" id="6_1o6hf"]
+[ext_resource type="Texture2D" uid="uid://b2h0f5qk7h5ed" path="res://UVisibilityChill.png" id="6_c0rby"]
+[ext_resource type="Texture2D" uid="uid://frn4kg23gc3n" path="res://PlayPress.png" id="7_8hwbm"]
+[ext_resource type="Texture2D" uid="uid://d381yd5wwe16a" path="res://UVisibilityAlert.png" id="8_enu4m"]
+[ext_resource type="Texture2D" uid="uid://cnoj7ascdf7i8" path="res://LeavePress.png" id="8_yaf5k"]
+[ext_resource type="Texture2D" uid="uid://cdep3bwlht5ed" path="res://UITVHeartdead.png" id="10_754gy"]
+[ext_resource type="Texture2D" uid="uid://va7g7wsaljh" path="res://KilledaAll.png" id="11_0j0vn"]
+[ext_resource type="Texture2D" uid="uid://bb53cnfrdyqvp" path="res://Restart2.png" id="12_7x4jj"]
+[ext_resource type="AudioStream" uid="uid://bbfic4um4dkj" path="res://AudioCHoose.mp3" id="13_c0rby"]
+[ext_resource type="AudioStream" uid="uid://kfa7r5iucyvk" path="res://AudioChoosen.mp3" id="14_enu4m"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_yl7i4"]
+color = Color(0, 1, 0, 1)
+
+[node name="GameUI" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_npiwo")
+color_slot_normal = ExtResource("2_cgebm")
+color_slot_selected = ExtResource("3_86p85")
+grenade_icon = ExtResource("3_c3e3j")
+detection_undetectable = ExtResource("5_yl7i4")
+detection_enemy_nearby = ExtResource("6_c0rby")
+detection_visible = ExtResource("4_bjybf")
+detection_chase = ExtResource("8_enu4m")
+health_alive = ExtResource("5_bdsv5")
+health_dead = ExtResource("10_754gy")
+win_screen_image = ExtResource("11_0j0vn")
+lose_screen_image = ExtResource("12_7x4jj")
+ui_select_sound = ExtResource("13_c0rby")
+ui_confirm_sound = ExtResource("14_enu4m")
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_6yl0q")
+expand_mode = 2
+
+[node name="ColorSlot1" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 540.0
+offset_right = 2553.3723
+offset_bottom = 1034.4995
+scale = Vector2(0.042004067, 0.20626922)
+texture = ExtResource("2_cgebm")
+
+[node name="ColorIcon" type="ColorRect" parent="HUD/ColorSlot1"]
+layout_mode = 0
+offset_left = 357.10828
+offset_top = 43.63241
+offset_right = 2190.2642
+offset_bottom = 446.01938
+
+[node name="ColorSlot2" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 540.0
+offset_right = 2707.3723
+offset_bottom = 1034.4995
+scale = Vector2(0.042004067, 0.20626922)
+texture = ExtResource("2_cgebm")
+
+[node name="ColorIcon" type="ColorRect" parent="HUD/ColorSlot2"]
+layout_mode = 0
+offset_left = 357.10828
+offset_top = 43.63241
+offset_right = 2190.2642
+offset_bottom = 446.01938
+
+[node name="ColorSlot3" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_left = 313.0
+offset_top = 540.0
+offset_right = 2860.3723
+offset_bottom = 1034.4995
+scale = Vector2(0.042004067, 0.20626922)
+texture = ExtResource("2_cgebm")
+
+[node name="ColorIcon" type="ColorRect" parent="HUD/ColorSlot3"]
+layout_mode = 0
+offset_left = 357.10828
+offset_top = 43.63241
+offset_right = 2190.2642
+offset_bottom = 446.01938
+
+[node name="ColorSlot4" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_left = 466.0
+offset_top = 540.0
+offset_right = 3013.3723
+offset_bottom = 1034.4995
+scale = Vector2(0.042004067, 0.20626922)
+texture = ExtResource("2_cgebm")
+
+[node name="ColorIcon" type="ColorRect" parent="HUD/ColorSlot4"]
+layout_mode = 0
+offset_left = 357.10828
+offset_top = 43.63241
+offset_right = 2190.2642
+offset_bottom = 446.01938
+
+[node name="ItemIcon" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_left = 732.0
+offset_top = 543.0
+offset_right = 881.0
+offset_bottom = 752.0
+scale = Vector2(0.43999997, 0.43999997)
+texture = ExtResource("3_c3e3j")
+
+[node name="DetectionIndicator" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_left = 908.0
+offset_top = 499.0
+offset_right = 1277.0
+offset_bottom = 705.0
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("4_bjybf")
+
+[node name="HealthIndicator" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 27.0
+offset_right = 246.0
+offset_bottom = 155.0
+scale = Vector2(0.59999967, 0.59999967)
+texture = ExtResource("5_bdsv5")
+
+[node name="PauseMenu" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="TextureRect" parent="PauseMenu"]
+layout_mode = 0
+offset_left = 267.00003
+offset_top = 104.000015
+offset_right = 2187.0
+offset_bottom = 1184.0
+scale = Vector2(0.32000124, 0.32000124)
+texture = ExtResource("6_1o6hf")
+
+[node name="ResumeButton" type="TextureButton" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_left = -46.874912
+offset_top = 971.8712
+offset_right = 843.12506
+offset_bottom = 1207.8712
+scale = Vector2(0.62500143, 0.62500143)
+texture_normal = ExtResource("7_8hwbm")
+
+[node name="MainMenuButton" type="TextureButton" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_left = 1453.1193
+offset_top = 971.8712
+offset_right = 2343.1191
+offset_bottom = 1207.8712
+scale = Vector2(0.62500143, 0.62500143)
+texture_normal = ExtResource("8_yaf5k")
+
+[node name="VolumeSlider" type="HSlider" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_left = 159.3743
+offset_top = 231.24907
+offset_right = 475.77698
+offset_bottom = 250.62035
+scale = Vector2(4.325958, 4.1943393)
+theme_override_styles/slider = SubResource("StyleBoxLine_yl7i4")
+
+[node name="WinScreen" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinImage" type="TextureRect" parent="WinScreen"]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 178.0
+offset_right = 855.0
+offset_bottom = 382.0
+texture = ExtResource("11_0j0vn")
+stretch_mode = 5
+
+[node name="LoseScreen" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoseImage" type="TextureRect" parent="LoseScreen"]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 178.0
+offset_right = 855.0
+offset_bottom = 382.0
+texture = ExtResource("12_7x4jj")
+stretch_mode = 5

@@ -1,0 +1,440 @@
+[gd_scene load_steps=28 format=3 uid="uid://b3587d1lqqf72"]
+
+[ext_resource type="Texture2D" uid="uid://bc48tt0j5mded" path="res://ArenaFloor.png" id="1_q0xi3"]
+[ext_resource type="Script" uid="uid://e5hhy5va3qwe" path="res://ColorWall.gd" id="2_nwnlh"]
+[ext_resource type="Texture2D" uid="uid://du3g8g8hjho6j" path="res://Wall1.png" id="3_e3avg"]
+[ext_resource type="Script" uid="uid://c8dxv217i66ny" path="res://Player.gd" id="4_0rx21"]
+[ext_resource type="AudioStream" uid="uid://cxmbnitjyq0n4" path="res://AudioPick.mp3" id="5_nqrl8"]
+[ext_resource type="AudioStream" uid="uid://be13jhfj6qlnu" path="res://Deadslime.mp3" id="6_fx3gb"]
+[ext_resource type="AudioStream" uid="uid://ugxwklqhw8md" path="res://SwishKnife.mp3" id="7_mgfd6"]
+[ext_resource type="AudioStream" uid="uid://cv4iol80uab7j" path="res://SoundWalk.mp3" id="8_a454t"]
+[ext_resource type="Texture2D" uid="uid://eftwap230lvf" path="res://blobstat.png" id="9_jdfxr"]
+[ext_resource type="Texture2D" uid="uid://826va56wjxql" path="res://SlimeBlade.png" id="10_36n3i"]
+[ext_resource type="Script" uid="uid://bpvnoyp0ed5nr" path="res://Enemy.gd" id="11_kfb7d"]
+[ext_resource type="Texture2D" uid="uid://b4bu8mm76fd6f" path="res://enmycalm.png" id="12_mpxk2"]
+[ext_resource type="Texture2D" uid="uid://bgpq7x43gowaq" path="res://enmyangy.png" id="13_jixdh"]
+[ext_resource type="Texture2D" uid="uid://uav02l1m3ugr" path="res://bdeadt.png" id="14_sbj4n"]
+[ext_resource type="AudioStream" uid="uid://dw6xp6jpjvsrk" path="res://Gunshoot.mp3" id="15_8wyk7"]
+[ext_resource type="AudioStream" uid="uid://bd5g5homqrtt" path="res://tf2 soldier scream sound effect.mp3" id="16_t1nk2"]
+[ext_resource type="AudioStream" uid="uid://dn6oc3x4k6ypa" path="res://AudioAlert- Made with Clipchamp (1).mp3" id="17_tb5ci"]
+[ext_resource type="PackedScene" uid="uid://t1ce1qfrucq1" path="res://GameUI.tscn" id="18_q0xi3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmt3s"]
+size = Vector2(162, 223)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c8kak"]
+radius = 34.0
+
+[sub_resource type="Animation" id="Animation_ir8iy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("KnifePivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KnifePivot/AttackArea:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_4d7sh"]
+resource_name = "knife_swing"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("KnifePivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -1.8824508, -1.9984019935335071, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KnifePivot/AttackArea:monitorable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hqns4"]
+_data = {
+&"RESET": SubResource("Animation_ir8iy"),
+&"knife_swing": SubResource("Animation_4d7sh")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d8gnr"]
+height = 78.801575
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ytr4e"]
+radius = 70.028564
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e7r37"]
+radius = 671.1054
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gme1u"]
+radius = 75.21676
+
+[node name="Level2" type="Node2D"]
+
+[node name="BG" type="TextureRect" parent="."]
+offset_left = -7.0
+offset_right = 142.22282
+offset_bottom = 149.64449
+scale = Vector2(7.7199993, 4.3369455)
+texture = ExtResource("1_q0xi3")
+expand_mode = 1
+
+[node name="BG2" type="TextureRect" parent="."]
+offset_left = -7.0
+offset_top = 655.99994
+offset_right = 142.22282
+offset_bottom = 805.6444
+scale = Vector2(7.7199993, 4.3369455)
+texture = ExtResource("1_q0xi3")
+expand_mode = 1
+metadata/_edit_group_ = true
+
+[node name="ColorWall" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(-87, 320)
+scale = Vector2(1, 8.755009)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0.627451, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall6" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(332, 234)
+scale = Vector2(1, 2.1599996)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0.627451, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall6"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall6"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall12" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(868, 669)
+scale = Vector2(1, 4.2400007)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0.627451, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall12"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall12"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall7" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(435.00003, 234)
+scale = Vector2(0.39999878, 2.1599996)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0, 1, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall7"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall7"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall10" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(390, 716)
+scale = Vector2(1, 0.75999963)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0.627451, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall10"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall10"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall11" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(493, 825)
+scale = Vector2(0.39999878, 1.7599995)
+script = ExtResource("2_nwnlh")
+wall_color = Color(1, 1, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall11"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall11"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall13" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(974.99994, 669)
+scale = Vector2(0.39999878, 4.24)
+script = ExtResource("2_nwnlh")
+wall_color = Color(1, 1, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall13"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall13"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall8" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(224, 878)
+rotation = 1.5707964
+scale = Vector2(1, 2.1599996)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0.627451, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall8"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall8"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall9" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(224, 991)
+rotation = 1.5707964
+scale = Vector2(0.39999878, 2.1599996)
+script = ExtResource("2_nwnlh")
+wall_color = Color(1, 0, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall9"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall9"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+z_index = 2
+position = Vector2(107, 183)
+script = ExtResource("4_0rx21")
+color_change_sound = ExtResource("5_nqrl8")
+grenade_throw_sound = ExtResource("5_nqrl8")
+death_sound = ExtResource("6_fx3gb")
+knife_swing_sound = ExtResource("7_mgfd6")
+walk_sound = ExtResource("8_a454t")
+
+[node name="Body" type="Sprite2D" parent="Player"]
+z_index = 1
+position = Vector2(-3.8146973e-06, -8.583069e-06)
+rotation = 1.5707964
+scale = Vector2(0.28757763, 0.28757763)
+texture = ExtResource("9_jdfxr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+z_index = 1
+shape = SubResource("CircleShape2D_c8kak")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+libraries = {
+&"": SubResource("AnimationLibrary_hqns4")
+}
+
+[node name="KnifePivot" type="Node2D" parent="Player"]
+
+[node name="KnifeSprite" type="Sprite2D" parent="Player/KnifePivot"]
+position = Vector2(30, 34)
+rotation = 2.4710562
+scale = Vector2(0.21538462, 0.21538463)
+texture = ExtResource("10_36n3i")
+
+[node name="AttackArea" type="Area2D" parent="Player/KnifePivot"]
+position = Vector2(29, 34)
+rotation = -1.0666503
+collision_priority = 2.0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/KnifePivot/AttackArea"]
+z_index = 2
+position = Vector2(-1.3586472, -0.39252737)
+shape = SubResource("CapsuleShape2D_d8gnr")
+
+[node name="WallDetector" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/WallDetector"]
+shape = SubResource("CircleShape2D_ytr4e")
+
+[node name="SplatterDetector" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/SplatterDetector"]
+shape = SubResource("CircleShape2D_ytr4e")
+
+[node name="ColorWall2" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(1227, 320)
+scale = Vector2(1, 8.799999)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0.627451, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall2"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall2"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall3" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(573, 1379)
+rotation = 1.5707964
+scale = Vector2(1, 6.6000004)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0.627451, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall3"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall3"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="ColorWall4" type="StaticBody2D" parent="."]
+z_index = 2
+position = Vector2(573, -82)
+rotation = 1.5707964
+scale = Vector2(1, 6.6000004)
+script = ExtResource("2_nwnlh")
+wall_color = Color(0.627451, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorWall4"]
+texture = ExtResource("3_e3avg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorWall4"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fmt3s")
+
+[node name="Enemy" type="CharacterBody2D" parent="." groups=["enemies"]]
+z_index = 1
+position = Vector2(1083.0001, 646)
+rotation = 3.141259
+scale = Vector2(0.43999773, 0.43999773)
+script = ExtResource("11_kfb7d")
+calm_sprite = ExtResource("12_mpxk2")
+chase_sprite = ExtResource("13_jixdh")
+dead_sprite = ExtResource("14_sbj4n")
+attack_type = "ranged"
+patrol_points = Array[Vector2]([Vector2(1075, 1225), Vector2(675, 1225), Vector2(675, 75), Vector2(1075, 75)])
+shoot_accuracy = 0.75
+max_shot_spread = 0.6
+shoot_sound = ExtResource("15_8wyk7")
+death_sound = ExtResource("16_t1nk2")
+walk_sound = ExtResource("8_a454t")
+alert_sound = ExtResource("17_tb5ci")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+position = Vector2(40, 0)
+rotation = 1.5707964
+texture = ExtResource("12_mpxk2")
+
+[node name="VisionCone" type="Area2D" parent="Enemy"]
+priority = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/VisionCone"]
+position = Vector2(700, 0)
+rotation = -1.5707964
+shape = SubResource("CircleShape2D_e7r37")
+
+[node name="HurtBox" type="Area2D" parent="Enemy"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/HurtBox"]
+position = Vector2(18, 0)
+shape = SubResource("CircleShape2D_gme1u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy"]
+position = Vector2(18, 0)
+shape = SubResource("CircleShape2D_gme1u")
+
+[node name="ShootRaycast" type="RayCast2D" parent="Enemy"]
+position = Vector2(93.1823, 0.03109479)
+target_position = Vector2(1275.0037, 9.516418)
+
+[node name="Enemy2" type="CharacterBody2D" parent="." groups=["enemies"]]
+z_index = 1
+position = Vector2(220, 1164)
+rotation = 3.141259
+scale = Vector2(0.43999773, 0.43999773)
+script = ExtResource("11_kfb7d")
+calm_sprite = ExtResource("12_mpxk2")
+chase_sprite = ExtResource("13_jixdh")
+dead_sprite = ExtResource("14_sbj4n")
+attack_type = "ranged"
+patrol_points = Array[Vector2]([Vector2(600, 1075), Vector2(650, 75), Vector2(600, 1075), Vector2(200, 1060)])
+shoot_accuracy = 0.75
+max_shot_spread = 0.6
+shoot_sound = ExtResource("15_8wyk7")
+death_sound = ExtResource("16_t1nk2")
+walk_sound = ExtResource("8_a454t")
+alert_sound = ExtResource("17_tb5ci")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy2"]
+position = Vector2(40, 0)
+rotation = 1.5707964
+texture = ExtResource("12_mpxk2")
+
+[node name="VisionCone" type="Area2D" parent="Enemy2"]
+priority = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2/VisionCone"]
+position = Vector2(700, 0)
+rotation = -1.5707964
+shape = SubResource("CircleShape2D_e7r37")
+
+[node name="HurtBox" type="Area2D" parent="Enemy2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2/HurtBox"]
+position = Vector2(18, 0)
+shape = SubResource("CircleShape2D_gme1u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2"]
+position = Vector2(18, 0)
+shape = SubResource("CircleShape2D_gme1u")
+
+[node name="ShootRaycast" type="RayCast2D" parent="Enemy2"]
+position = Vector2(93.1823, 0.03109479)
+target_position = Vector2(1275.0037, 9.516418)
+
+[node name="GameUI" parent="." instance=ExtResource("18_q0xi3")]
