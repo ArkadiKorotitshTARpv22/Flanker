@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bd5g5homqrtt"
+path="res://.godot/imported/tf2 soldier scream sound effect.mp3-9f1a607c1656d8c3be4270f141b3a936.mp3str"
+
+[deps]
+
+source_file="res://tf2 soldier scream sound effect.mp3"
+dest_files=["res://.godot/imported/tf2 soldier scream sound effect.mp3-9f1a607c1656d8c3be4270f141b3a936.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
